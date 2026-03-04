@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Osteoporosis Prediction</title>
+</head>
+<body>
+    <h2>Osteoporosis Prediction Using ML</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        Age: <input type="number" name="age" required><br><br>
+        Gender (0 = Female, 1 = Male):
+        <input type="number" name="gender" min="0" max="1" required><br><br>
+        Hormone Level (0 = Normal, 1 = Postmenopausal):
+        <input type="number" name="hormone" min="0" max="1" required><br><br>
+        Family History (0 = No, 1 = Yes):
+        <input type="number" name="family_history" min="0" max="1" required><br><br>
+        Weight(0 = Normal, 1 = Underweight):
+        <input type="number" name="weight" min="0" max="1" required><br><br>
+        Calcium Intake (0 = Adequate, 1 = Low):
+        <input type="number" name="calcium" min="0" max="1" required><br><br>
+        Physical Activity (0 = Active, 1 = Sedentary):
+        <input type="number" name="activity" min="0" max="1" required><br><br>
+        Smoking (0 = No, 1 = Yes):
+        <input type="number" name="smoking" min="0" max="1" required><br><br>
+        Medical Condition (0 = Hyperthyroidism, 1 = Rheumatoid Arthritis, 2 = NaN):
+        <input type="number" name="medical" min="0" max="2" required><br><br>
+        Fracture History (0 = No, 1 = Yes):
+        <input type="number" name="fracture" min="0" max="1" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <h3>Prediction Result: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
